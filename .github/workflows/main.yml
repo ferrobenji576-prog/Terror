@@ -1,0 +1,24 @@
+name: Build PS2 terror
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/ps2dev/ps2dev:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar terror.elf
+        run: make -j"$(nproc)"
+
+      - name: Subir ELF y texturas
+        uses: actions/upload-artifact@v4
+        with:
+          name: terror-ps2
+          path: |
+            terror.elf
+            textures/*.png
